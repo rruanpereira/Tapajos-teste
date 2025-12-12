@@ -21,7 +21,6 @@ export function Carousel() {
         )
         const data = await res.json()
         
-        // Verifica se o que voltou é realmente uma lista (Array)
         if (Array.isArray(data)) {
           setPhotos(data)
         } else {
@@ -36,7 +35,6 @@ export function Carousel() {
     fetchPhotos()
   }, [])
 
-  // 1. Tratamento de Loading: Evita que o código quebre tentando ler fotos vazias
   if (loading) {
     return (
       <div className="h-[400px] flex items-center justify-center text-indigo-600 font-medium">
@@ -45,7 +43,6 @@ export function Carousel() {
     )
   }
 
-  // 2. Tratamento caso a API falhe ou a chave esteja errada
   if (photos.length === 0) {
     return (
       <div className="h-[400px] flex items-center justify-center text-red-500 border-2 border-dashed border-red-200 rounded-xl">
@@ -60,13 +57,13 @@ export function Carousel() {
         <div className="flex">
           {photos.map((photo) => (
             <div className="flex-[0_0_100%] min-w-0 relative h-[500px]" key={photo?.id}>
-              {/* O ? garante que se a URL não existir, o app não trave */}
+              {}
               <Image
                 src={photo?.urls?.regular || ''}
                 alt={photo?.alt_description || "Foto"}
                 fill
                 className="object-cover"
-                unoptimized // Use isso temporariamente se o erro de hostname persistir
+                unoptimized 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent flex flex-col justify-end p-8 text-white">
                 <div className="flex items-center gap-2 mb-2">

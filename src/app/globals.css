@@ -19,7 +19,6 @@
   }
 }
 
-/* Estilos Globais */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -27,15 +26,11 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* --- REGRAS DE ACESSIBILIDADE PARA TAILWIND V4 --- */
-
-/* Quando a classe .high-contrast estiver no body */
 body.high-contrast {
   background-color: #000000 !important;
   color: #ffff00 !important;
 }
 
-/* Forçamos os componentes a respeitarem o alto contraste */
 .high-contrast header, 
 .high-contrast main,
 .high-contrast section,
